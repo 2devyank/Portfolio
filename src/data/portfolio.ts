@@ -196,61 +196,34 @@ export const PORTFOLIO_DATA = {
 
   projects: [
     {
-      id: "ai-canvas-engine",
-      title: "FabricFlow: High-Performance Canvas & AI Studio",
-      tagline: "Interactive 60FPS visual design studio with AI background removal and vector compositing",
-      description: "A production-grade web graphic design application powered by HTML5 Canvas and Fabric.js. Built for high-volume creator workflows with hardware-accelerated filters, layer hierarchies, undo/redo state trees, and instant AI segmentation models.",
-      challengeSolved: "Overcame severe browser jank and memory leaks during multi-layer image rendering by offloading heavy pixel operations to Web Workers and optimizing canvas viewport transforms.",
+      id: "diagramcraft",
+      title: "DiagramCraft: AI-Powered Vector Diagramming Studio",
+      tagline: "Interactive 60FPS vector diagramming application with Google Gemini AI graph generation & edge deployment",
+      description: "A production-grade web-based diagramming suite built on React 18, TypeScript, and Fabric.js v6. Features natural language AI diagram generation powered by Google Gemini, multi-page canvas workspaces, offline-first IndexedDB persistence, cycle-safe graph layout algorithms, and export pipelines for SVG, PNG, and JSON.",
+      challengeSolved: "Engineered a cycle-safe hierarchical graph layout engine (DFS back-edge detection + BFS longest-path ranking) to eliminate infinite loops when rendering flowcharts with retry loops. Overcame the browser 5MB localStorage quota limit by designing an offline-first IndexedDB storage service with debounced auto-saves, and implemented prototype-pollution-safe JSON and SVG sanitization.",
       architecturalHighlights: [
-        "Hardware-accelerated Fabric.js viewport rendering with sub-pixel alignment",
-        "Immutable Command-pattern undo/redo state machine",
-        "Decoupled background removal worker integration with real-time preview",
-        "SVG and high-res multi-format export pipeline"
+        "Interactive 2D vector canvas engine built on Fabric.js v6 with ActiveSelection transforms and multi-page tabs",
+        "End-to-end Gemini AI pipeline with JSON schema enforcement, model fallback routing, and 20s AbortController timeouts",
+        "Cycle-safe DAG layout algorithm computing coordinate placements with automatic back-edge detection for retry loops",
+        "Offline-first client persistence via window.indexedDB (diagramcraft_db) with 600ms debounced auto-saves",
+        "Prototype-pollution-safe JSON validation service and SVG sanitization pipeline stripping unsafe script vectors",
+        "Edge serverless deployment on Cloudflare Workers with Vite and Tailwind CSS"
       ],
-      techStack: ["React", "TypeScript", "Fabric.js", "HTML5 Canvas", "Web Workers", "Tailwind CSS"],
-      demoUrl: "https://phot.ai",
-      githubUrl: "https://github.com/2devyank",
+      techStack: [
+        "React 18",
+        "TypeScript",
+        "Fabric.js v6",
+        "Google Gemini API",
+        "Cloudflare Workers",
+        "IndexedDB",
+        "Tailwind CSS",
+        "Vite"
+      ],
+      demoUrl: "https://drawingcraft.devyanknagpal2002.workers.dev/",
+      githubUrl: "https://github.com/2devyank/drawingcraft",
       featured: true,
-      metricBadge: "60 FPS rendering",
+      metricBadge: "Live Production App",
       category: "Frontend / AI"
-    },
-    {
-      id: "omnichannel-ecommerce-engine",
-      title: "OmniSync: Multi-Channel Catalog & Listing Engine",
-      tagline: "Universal product listing optimizer for Walmart, Amazon, and Shopify ecosystems",
-      description: "Unified merchant catalog synchronization platform that translates disparate e-commerce product schemas into validated, compliant payload definitions. Enabled enterprise brands to syndicate thousands of SKUs in minutes.",
-      challengeSolved: "Strict, conflicting validation schemas across Walmart and Amazon APIs. Implemented a resilient schema normalization pipeline with real-time client-side error pinpointing.",
-      architecturalHighlights: [
-        "Zod-powered dynamic validation engine matching Walmart's strict payload guidelines",
-        "Role-based multi-tenant organization & workspace partition",
-        "Optimistic UI updates for high-volume catalog batch operations",
-        "Automated rate-limiting and retry queues with backoff"
-      ],
-      techStack: ["Next.js", "TypeScript", "Node.js", "Zod", "PostgreSQL", "Tailwind CSS"],
-      demoUrl: "https://phot.ai",
-      githubUrl: "https://github.com/2devyank",
-      featured: true,
-      metricBadge: "Walmart Approved",
-      category: "Full-Stack"
-    },
-    {
-      id: "async-distributed-pipeline",
-      title: "EventPulse: Fault-Tolerant Async Job Dispatcher",
-      tagline: "Resilient background task orchestration engine utilizing Node.js, Express, and Redis",
-      description: "Distributed execution platform designed to handle long-running generative AI tasks and media rendering pipelines without blocking frontend user threads.",
-      challengeSolved: "Preventing HTTP gateway timeouts on heavy AI generation tasks through idempotent task dispatching, Redis pub/sub live progress, and automated fault recovery.",
-      architecturalHighlights: [
-        "Asynchronous task queue pipeline with automated checkpointing and retries",
-        "Redis Pub/Sub SSE connection pool for streaming real-time status to client UI",
-        "Isolated worker execution and resource throttling",
-        "Zero-drop dead-letter-queue for unrecoverable API exceptions"
-      ],
-      techStack: ["Node.js", "Express", "Redis", "TypeScript", "PostgreSQL"],
-      demoUrl: "https://github.com/2devyank",
-      githubUrl: "https://github.com/2devyank",
-      featured: true,
-      metricBadge: "99.9% Reliable",
-      category: "Cloud & Systems"
     }
   ] as Project[],
 
