@@ -13,6 +13,8 @@ import {
   Network,
   Github, 
   Linkedin,
+  Download,
+  FileText,
   X
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -44,17 +46,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     }
   }, [isOpen]);
 
-  // Global keyboard shortcut
+  // Escape key handler
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        if (isOpen) {
-          onClose();
-        } else {
-          // Trigger open handled by parent
-        }
-      } else if (e.key === 'Escape' && isOpen) {
+      if (e.key === 'Escape' && isOpen) {
         onClose();
       }
     };
@@ -133,6 +128,31 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       icon: copiedAction === 'email' ? Check : Copy,
       badge: copiedAction === 'email' ? 'Copied!' : undefined,
       action: () => copyToClipboard(PORTFOLIO_DATA.personal.email, 'email'),
+    },
+    {
+      id: 'action-download-resume',
+      title: 'Download Resume (PDF)',
+      category: 'Resume',
+      icon: Download,
+      action: () => {
+        const link = document.createElement('a');
+        link.href = PORTFOLIO_DATA.personal.resumeUrl;
+        link.download = 'Devyank_Nagpal_Resume.pdf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        onClose();
+      },
+    },
+    {
+      id: 'action-view-resume',
+      title: 'View Resume PDF in New Tab',
+      category: 'Resume',
+      icon: FileText,
+      action: () => {
+        window.open(PORTFOLIO_DATA.personal.resumeUrl, '_blank', 'noopener,noreferrer');
+        onClose();
+      },
     },
     {
       id: 'link-github',

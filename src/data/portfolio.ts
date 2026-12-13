@@ -8,8 +8,10 @@ export interface Project {
   techStack: string[];
   demoUrl?: string;
   githubUrl?: string;
+  backendGithubUrl?: string;
   featured: boolean;
   metricBadge?: string;
+  hostingBadge?: string;
   category: 'Full-Stack' | 'Frontend / AI' | 'Cloud & Systems';
 }
 
@@ -46,8 +48,8 @@ export const PORTFOLIO_DATA = {
     statusBadge: "Open to Full-Stack / Frontend roles",
     email: "devyanknagpal2002@gmail.com",
     github: "https://github.com/2devyank",
-    linkedin: "https://linkedin.com/in/devyank-nagpal",
-    resumeUrl: "#resume", // User can link their PDF
+    linkedin: "https://www.linkedin.com/in/devyank-nagpal-58564a204/",
+    resumeUrl: "/Devyank_Nagpal_Resume.pdf",
     bio: "Full Stack Software Engineer specializing in high-performance frontend architectures and resilient distributed systems. Experienced in scaling React/Next.js platforms, building fault-tolerant APIs, and architecting complex visual & AI-driven workflows (Fabric.js, Canvas, Node.js, Redis). Proven track record of delivering enterprise-grade integrations (Walmart, Amazon, Shopify) and driving 2x rendering speedups for high-growth products.",
     stats: [
       { label: "Core Web Vitals Boost", value: "2x", sub: "LCP, FCP & TBT speedup" },
@@ -115,7 +117,7 @@ export const PORTFOLIO_DATA = {
   experiences: [
     {
       company: "Phot.ai",
-      title: "SDE-1 (Full Stack / Frontend Engineer)",
+      title: "SDE-1 (Full Stack Engineer)",
       period: "May 2024 – Present",
       location: "Gurugram / Remote, India",
       type: "Full-Time Role",
@@ -223,7 +225,63 @@ export const PORTFOLIO_DATA = {
       githubUrl: "https://github.com/2devyank/drawingcraft",
       featured: true,
       metricBadge: "Live Production App",
+      hostingBadge: "Cloudflare Workers Edge",
       category: "Frontend / AI"
+    },
+    {
+      id: "sd-worx-photo-editor",
+      title: "SD Worx Enterprise Photo Editor (sdworx.phot.ai)",
+      tagline: "Dedicated client-side AI image editing & smart background replacement suite built for SD Worx workforce",
+      description: "A specialized enterprise web application built for SD Worx enabling corporate workforce teams to rapidly process, clean, and restyle corporate headshots and brand imagery directly in the browser without leaving their portal.",
+      challengeSolved: "Delivering deterministic, zero-lag client-side image editing for large corporate assets while integrating automated AI background removal and real-time Smart Background Replacement (SBG) compositing inside HTML5 Canvas.",
+      architecturalHighlights: [
+        "Dedicated enterprise application portal (sdworx.phot.ai) built for SD Worx workforce workflows",
+        "Seamless AI background removal pipeline integrated directly into Fabric.js canvas layers",
+        "Dynamic Smart Background Replacement (SBG) engine with preset corporate backdrops and custom uploads",
+        "High-performance HTML5 Canvas viewport controls tailored for rapid corporate image editing and export"
+      ],
+      techStack: [
+        "React",
+        "Fabric.js",
+        "HTML5 Canvas API",
+        "Tailwind CSS",
+        "AI Background Removal"
+      ],
+      featured: true,
+      metricBadge: "Enterprise Client Portal",
+      hostingBadge: "Private Client Deployment",
+      category: "Frontend / AI"
+    },
+    {
+      id: "chai-pe-charcha",
+      title: "Chai Pe Charcha: Real-Time Messaging & Group Chat",
+      tagline: "Full-stack WebSocket chat application with media sharing & group management — \"Conversations brewed fresh\"",
+      description: "A full-stack real-time messaging platform supporting 1-on-1 direct conversations, multi-participant group chats, and instant media/file attachments. Built with a React 18 + TypeScript + Material UI frontend and a decoupled Express + MongoDB + Socket.IO backend.",
+      challengeSolved: "Synchronizing live bidirectional chat streams, participant updates, and file attachment uploads across active WebSocket connections while maintaining authenticated JWT sessions and clean group state.",
+      architecturalHighlights: [
+        "Bidirectional real-time messaging powered by Socket.IO client & server event rooms",
+        "JWT + bcrypt authentication and registration flows with express-validator request validation",
+        "Dynamic group chat orchestration: search users, create groups, add/remove participants, and delete rooms",
+        "Multipart media & file attachment uploads handled via Multer and Cloudinary auto-upload API",
+        "Normalized MongoDB schemas via Mongoose for user profiles, conversations, and message history"
+      ],
+      techStack: [
+        "React 18",
+        "TypeScript",
+        "Material UI",
+        "Socket.IO",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Cloudinary"
+      ],
+      demoUrl: "https://coffeeparbatey.netlify.app/login",
+      githubUrl: "https://github.com/2devyank/baate-chat_app",
+      backendGithubUrl: "https://github.com/2devyank/chat_server_api",
+      featured: true,
+      metricBadge: "Real-Time Socket.IO",
+      hostingBadge: "Netlify + Render",
+      category: "Full-Stack"
     }
   ] as Project[],
 
