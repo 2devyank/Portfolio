@@ -51,18 +51,16 @@ export const Navbar: React.FC<NavbarProps> = ({
           <a
             href="#background"
             onClick={() => handleTabNav('experience')}
-            className={`rounded-full px-3.5 py-1.5 transition-colors hover:bg-white hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 ${
-              activeBackgroundTab === 'experience' ? 'text-zinc-900 dark:text-zinc-100' : ''
-            }`}
+            className={`rounded-full px-3.5 py-1.5 transition-colors hover:bg-white hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 ${activeBackgroundTab === 'experience' ? 'text-zinc-900 dark:text-zinc-100' : ''
+              }`}
           >
             Experience
           </a>
           <a
             href="#background"
             onClick={() => handleTabNav('skills')}
-            className={`rounded-full px-3.5 py-1.5 transition-colors hover:bg-white hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 ${
-              activeBackgroundTab === 'skills' ? 'text-zinc-900 dark:text-zinc-100' : ''
-            }`}
+            className={`rounded-full px-3.5 py-1.5 transition-colors hover:bg-white hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 ${activeBackgroundTab === 'skills' ? 'text-zinc-900 dark:text-zinc-100' : ''
+              }`}
           >
             Skills
           </a>
