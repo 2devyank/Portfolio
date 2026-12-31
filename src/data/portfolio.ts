@@ -53,7 +53,7 @@ export const PORTFOLIO_DATA = {
     bio: "Full Stack Software Engineer building scalable React, Next.js, and Node.js products—from 60FPS Fabric.js visual editors to fault-tolerant APIs and enterprise integrations.",
     stats: [
       { label: "Core Web Vitals Boost", value: "2x", sub: "LCP, FCP & TBT speedup" },
-      { label: "Crash Reduction", value: "90%", sub: "Via Cypress E2E automation" },
+      { label: "Crash Reduction", value: "90%", sub: "Production stability & release guards" },
       { label: "API Latency Drop", value: "45%", sub: "Node.js & Redis caching pipelines" },
       { label: "Production Experience", value: "2+ Yrs", sub: "Enterprise & startup scale" },
     ]
@@ -106,8 +106,8 @@ export const PORTFOLIO_DATA = {
       description: "Reliable CI/CD pipelines, containerization & test automation",
       skills: [
         { name: "Docker", level: "Advanced", highlight: true },
-        { name: "Git & GitHub Actions", level: "Advanced" },
-        { name: "Cypress (E2E Testing)", level: "Advanced", highlight: true },
+        { name: "Git & GitHub Actions", level: "Advanced", highlight: true },
+        { name: "Cypress", level: "Advanced" },
         { name: "Postman", level: "Expert" },
         { name: "Figma (Handoff & Design)", level: "Expert" },
       ]
@@ -152,11 +152,11 @@ export const PORTFOLIO_DATA = {
       period: "Aug 2023 – Dec 2023",
       location: "Hyderabad, India",
       type: "Internship",
-      summary: "Shipped core user-facing SaaS workflows from Figma design systems and eliminated production flakiness through automated Cypress test architecture.",
+      summary: "Shipped core user-facing SaaS workflows from Figma design systems and hardened production stability with automated regression guardrails.",
       impactTags: [
         "+50% Monthly Active Users",
         "90% Crash Reduction",
-        "Cypress E2E Testing Suite",
+        "CI Regression Guardrails",
         "Design System Implementation"
       ],
       bullets: [
