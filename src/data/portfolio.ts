@@ -50,7 +50,7 @@ export const PORTFOLIO_DATA = {
     github: "https://github.com/2devyank",
     linkedin: "https://www.linkedin.com/in/devyank-nagpal-58564a204/",
     resumeUrl: "/Devyank_Nagpal_Resume.pdf",
-    bio: "Full Stack Software Engineer specializing in high-performance frontend architectures and resilient distributed systems. Experienced in scaling React/Next.js platforms, building fault-tolerant APIs, and architecting complex visual & AI-driven workflows (Fabric.js, Canvas, Node.js, Redis). Proven track record of delivering enterprise-grade integrations (Walmart, Amazon, Shopify) and driving 2x rendering speedups for high-growth products.",
+    bio: "Full Stack Software Engineer building scalable React, Next.js, and Node.js products—from 60FPS Fabric.js visual editors to fault-tolerant APIs and enterprise integrations.",
     stats: [
       { label: "Core Web Vitals Boost", value: "2x", sub: "LCP, FCP & TBT speedup" },
       { label: "Crash Reduction", value: "90%", sub: "Via Cypress E2E automation" },

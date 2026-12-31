@@ -19,12 +19,14 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { PORTFOLIO_DATA } from '../data/portfolio';
+import { BackgroundTabKey } from './BackgroundTabs';
 
 interface CommandPaletteProps {
   isOpen: boolean;
   onClose: () => void;
   darkMode: boolean;
   setDarkMode: (value: boolean | ((prev: boolean) => boolean)) => void;
+  onSelectBackgroundTab: (tab: BackgroundTabKey) => void;
 }
 
 export const CommandPalette: React.FC<CommandPaletteProps> = ({
@@ -32,6 +34,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onClose,
   darkMode,
   setDarkMode,
+  onSelectBackgroundTab,
 }) => {
   const [query, setQuery] = useState('');
   const [copiedAction, setCopiedAction] = useState<string | null>(null);
@@ -61,29 +64,32 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
     setCopiedAction(label);
-    confetti({
-      particleCount: 45,
-      spread: 60,
-      origin: { y: 0.7 },
-      colors: ['#3b82f6', '#8b5cf6', '#10b981'],
-    });
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+      confetti({
+        particleCount: 45,
+        spread: 60,
+        origin: { y: 0.7 },
+        colors: ['#3b82f6', '#8b5cf6', '#10b981'],
+      });
+    }
     setTimeout(() => setCopiedAction(null), 2500);
+  };
+
+  const scrollToBackgroundTab = (tab: BackgroundTabKey) => {
+    onSelectBackgroundTab(tab);
+    onClose();
+    setTimeout(() => {
+      document.getElementById('background')?.scrollIntoView({ behavior: 'smooth' });
+    }, 60);
   };
 
   const actions = [
     {
-      id: 'section-arch',
-      title: 'Go to Systems Architecture Flow',
-      category: 'Navigation',
-      icon: Network,
-      action: () => {
-        document.getElementById('architecture')?.scrollIntoView({ behavior: 'smooth' });
-        onClose();
-      },
-    },
-    {
       id: 'section-proj',
-      title: 'Go to Featured Projects & Sandbox',
+      title: 'Go to Featured Projects',
       category: 'Navigation',
       icon: FolderGit2,
       action: () => {
@@ -93,33 +99,31 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     },
     {
       id: 'section-exp',
-      title: 'Go to Career Case Studies',
+      title: 'Go to Experience & Case Studies',
       category: 'Navigation',
       icon: Briefcase,
-      action: () => {
-        document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
-        onClose();
-      },
+      action: () => scrollToBackgroundTab('experience'),
     },
     {
       id: 'section-skills',
       title: 'Go to Tech Stack & Skills',
       category: 'Navigation',
       icon: Code2,
-      action: () => {
-        document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
-        onClose();
-      },
+      action: () => scrollToBackgroundTab('skills'),
+    },
+    {
+      id: 'section-arch',
+      title: 'Go to System Flow Architecture',
+      category: 'Navigation',
+      icon: Network,
+      action: () => scrollToBackgroundTab('architecture'),
     },
     {
       id: 'section-edu',
-      title: 'Go to Education & Highlights',
+      title: 'Go to Education',
       category: 'Navigation',
       icon: GraduationCap,
-      action: () => {
-        document.getElementById('education')?.scrollIntoView({ behavior: 'smooth' });
-        onClose();
-      },
+      action: () => scrollToBackgroundTab('education'),
     },
     {
       id: 'action-copy-email',

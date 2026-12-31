@@ -7,12 +7,10 @@ import {
   Zap, 
   Radio, 
   Database, 
-  ArrowRight, 
   Play, 
   CheckCircle2, 
   Terminal, 
-  Sparkles,
-  Layers
+  Sparkles
 } from 'lucide-react';
 import { SpotlightCard } from './SpotlightCard';
 
@@ -124,7 +122,11 @@ const ARCHITECTURE_NODES: ArchitectureNode[] = [
   }
 ];
 
-export const ArchitectureFlow: React.FC = () => {
+interface ArchitectureFlowProps {
+  embedded?: boolean;
+}
+
+export const ArchitectureFlow: React.FC<ArchitectureFlowProps> = ({ embedded = false }) => {
   const [selectedNode, setSelectedNode] = useState<ArchitectureNode>(ARCHITECTURE_NODES[0]);
   const [simulating, setSimulating] = useState(false);
   const [simulatedIndex, setSimulatedIndex] = useState(0);
@@ -149,41 +151,35 @@ export const ArchitectureFlow: React.FC = () => {
   };
 
   return (
-    <section id="architecture" className="pt-16 sm:pt-24">
+    <section id={embedded ? undefined : 'architecture'} className={embedded ? '' : 'pt-14 sm:pt-20'}>
       {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-50px' }}
-        transition={{ duration: 0.5 }}
-        className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8"
-      >
-        <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-600 dark:text-blue-400">
-            <Network className="h-3.5 w-3.5" />
-            <span>Interactive Systems Architecture</span>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+        {!embedded ? (
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+              <Network className="h-3.5 w-3.5" />
+              <span>Interactive Systems Architecture</span>
+            </div>
+            <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl text-zinc-900 dark:text-zinc-50">
+              Full-Stack Production Flow
+            </h2>
           </div>
-          <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-4xl text-zinc-900 dark:text-zinc-50">
-            Full-Stack Production System Flow
-          </h2>
-          <p className="mt-1 max-w-2xl text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-            Interactive trace of how real-time client UI, GPU visual computing, asynchronous event queues, and persistent databases interact in production.
+        ) : (
+          <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
+            Click any stage to inspect production latencies, responsibilities, and sample event payloads.
           </p>
-        </div>
+        )}
 
-        {/* Live Simulation Button */}
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.96 }}
+        <button
           onClick={triggerSimulation}
           disabled={simulating}
           type="button"
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md shadow-blue-500/20 transition-all hover:shadow-lg disabled:opacity-60 self-start sm:self-auto"
+          className="inline-flex min-h-[38px] items-center gap-2 rounded-xl bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 disabled:opacity-60 self-start sm:self-auto dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
         >
-          <Play className={`h-3.5 w-3.5 ${simulating ? 'animate-spin' : ''}`} />
-          <span>{simulating ? 'Simulating Pipeline Event...' : 'Simulate Live Pipeline Event'}</span>
-        </motion.button>
-      </motion.div>
+          <Play className="h-3.5 w-3.5" />
+          <span>{simulating ? 'Simulating...' : 'Simulate Pipeline'}</span>
+        </button>
+      </div>
 
       {/* Main Architecture Interactive Grid */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">

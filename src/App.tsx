@@ -1,26 +1,24 @@
 import { useState, useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { HeroBento } from './components/HeroBento';
-import { ArchitectureFlow } from './components/ArchitectureFlow';
 import { ProjectsBento } from './components/ProjectsBento';
-import { ExperienceSection } from './components/ExperienceSection';
-import { SkillsMatrix } from './components/SkillsMatrix';
-import { EducationCard } from './components/EducationCard';
+import { BackgroundTabs, BackgroundTabKey } from './components/BackgroundTabs';
 import { Footer } from './components/Footer';
 import { CommandPalette } from './components/CommandPalette';
-import { KineticBackground } from './components/KineticBackground';
 
 export function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('theme');
       if (saved) return saved === 'dark';
-      return true; // Default to dark mode first
+      return true;
     }
     return true;
   });
 
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+  const [backgroundTab, setBackgroundTab] = useState<BackgroundTabKey>('experience');
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -47,41 +45,43 @@ export function App() {
   }, [darkMode]);
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground transition-colors duration-300">
-      {/* Background kinetic grid pattern */}
-      <div className="fixed inset-0 bg-grid-pattern pointer-events-none opacity-25 dark:opacity-40 z-0" />
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-background text-foreground transition-colors duration-300">
+        {/* Quiet hairline background grid */}
+        <div className="fixed inset-0 bg-grid-pattern pointer-events-none opacity-20 dark:opacity-30 z-0" />
 
-      {/* Global Interactive Kinetic Background Constellation */}
-      <KineticBackground />
+        {/* Sticky Glass Navbar */}
+        <Navbar
+          darkMode={darkMode}
+          setDarkMode={setDarkMode}
+          onOpenCommandPalette={() => setCommandPaletteOpen(true)}
+          activeBackgroundTab={backgroundTab}
+          onSelectBackgroundTab={setBackgroundTab}
+        />
 
-      {/* Sticky Glass Navbar */}
-      <Navbar
-        darkMode={darkMode}
-        setDarkMode={setDarkMode}
-        onOpenCommandPalette={() => setCommandPaletteOpen(true)}
-      />
+        {/* Calm, Scannable Bento Container */}
+        <main className="relative z-10 mx-auto max-w-6xl px-4 sm:px-8 pb-12">
+          <HeroBento />
+          <ProjectsBento />
+          <BackgroundTabs
+            activeTab={backgroundTab}
+            setActiveTab={setBackgroundTab}
+          />
+        </main>
 
-      {/* Main Kinetic Bento Container */}
-      <main className="relative z-10 mx-auto max-w-6xl px-4 sm:px-8 pb-16">
-        <HeroBento />
-        <ArchitectureFlow />
-        <ProjectsBento />
-        <ExperienceSection />
-        <SkillsMatrix />
-        <EducationCard />
-      </main>
+        {/* Footer */}
+        <Footer />
 
-      {/* Footer */}
-      <Footer />
-
-      {/* Command Palette (Cmd + K) */}
-      <CommandPalette
-        isOpen={commandPaletteOpen}
-        onClose={() => setCommandPaletteOpen(false)}
-        darkMode={darkMode}
-        setDarkMode={setDarkMode}
-      />
-    </div>
+        {/* Command Palette (Cmd + K) */}
+        <CommandPalette
+          isOpen={commandPaletteOpen}
+          onClose={() => setCommandPaletteOpen(false)}
+          darkMode={darkMode}
+          setDarkMode={setDarkMode}
+          onSelectBackgroundTab={setBackgroundTab}
+        />
+      </div>
+    </MotionConfig>
   );
 }
 

@@ -9,12 +9,17 @@ export const Footer: React.FC = () => {
   const copyEmail = () => {
     navigator.clipboard.writeText(PORTFOLIO_DATA.personal.email);
     setCopied(true);
-    confetti({
-      particleCount: 50,
-      spread: 60,
-      origin: { y: 0.8 },
-      colors: ['#3b82f6', '#8b5cf6', '#10b981'],
-    });
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+      confetti({
+        particleCount: 45,
+        spread: 60,
+        origin: { y: 0.8 },
+        colors: ['#3b82f6', '#8b5cf6', '#10b981'],
+      });
+    }
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -23,16 +28,13 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="mt-20 border-t border-zinc-200/60 pb-12 pt-12 dark:border-zinc-800/60">
+    <footer id="contact" className="mt-20 border-t border-zinc-200/60 pb-12 pt-12 dark:border-zinc-800/60">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:px-8">
         {/* Top Callout */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl border border-zinc-200/80 bg-white shadow-xs p-6 dark:border-zinc-800 dark:bg-zinc-900/40">
           <div>
             <div className="flex items-center gap-2">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
-              </span>
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
               <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                 Let's Build Something High-Performance
               </span>
